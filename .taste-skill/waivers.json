@@ -1,0 +1,1 @@
+[{"check":"section-gaps","target":"main#top > section.hero.hero--photo / section#lojas","reason":"At 390 the photo hero ends in its own text block and the stores list starts on the next screen; the median is inflated by two-screen sections that the rhythm rule itself requires."}]

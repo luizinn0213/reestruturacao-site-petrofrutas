@@ -1,0 +1,43 @@
+{
+ "photos": [
+  {
+   "trade": "food",
+   "draft": true,
+   "lead": "m61663250",
+   "ids": [
+    "m61663250",
+    "m61757972"
+   ],
+   "sections": [
+    "hero",
+    "food",
+    "food",
+    "food",
+    "food",
+    "food",
+    "breakfast"
+   ],
+   "seed": "r8lq9g",
+   "at": "2026-12-03T14:31:09.741Z"
+  }
+ ],
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "instrument-sans",
+  "lora",
+  "bricolage"
+ ],
+ "moments": [
+  {
+   "id": "picture-develops",
+   "at": "2026-12-03T14:35:25.115Z",
+   "seed": "f80b533d"
+  },
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-03T14:35:25.115Z",
+   "seed": "f80b533d"
+  }
+ ]
+}
