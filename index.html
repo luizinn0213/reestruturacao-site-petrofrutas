@@ -51,9 +51,8 @@
   .stores .rows__value { white-space: normal; text-align: right; max-width: 22ch; }
   .stores .visit__note { margin-top: var(--s-5); }
   .dept-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
-  .dept-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .dept-photos .dept-wide { grid-column: 1 / -1; aspect-ratio: 588 / 270; }
-  @media (max-width: 639px) { .dept-photos { grid-template-columns: 1fr; } }
+  .dept-photos img { display: block; width: 100%; aspect-ratio: 282 / 150; object-fit: cover; }
+  .dept-photos .dept-wide { grid-column: 1 / -1; aspect-ratio: 588 / 190; }
   .app-shots { margin-top: var(--s-8); }
   .app-shots img { display: block; width: 100%; height: auto; aspect-ratio: 887 / 1920; object-fit: cover; background: #fe6507; }
   .app-badges { display: flex; gap: var(--s-4); flex-wrap: wrap; align-items: center; }
@@ -67,7 +66,17 @@
   .says-rate { display: grid; gap: var(--s-4); align-content: start; }
   .app-rate { display: grid; gap: var(--s-2); }
   .app-rate strong { font: var(--display-weight) 32px/1 var(--font-display); letter-spacing: -0.03em; font-weight: 500; }
-  .says { display: grid; gap: var(--s-6); }
+  .says-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: stretch; }
+  .says { display: grid; grid-auto-rows: 100%; height: 190px; overflow-y: hidden; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; scroll-behavior: smooth; }
+  .says::-webkit-scrollbar { display: none; }
+  .says > figure { scroll-snap-align: start; align-content: center; }
+  .says:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .says-nav { display: grid; align-content: space-between; gap: var(--s-3); }
+  .says-btn { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; color: inherit; border: 1px solid currentColor; cursor: pointer; transition: background .15s, color .15s; }
+  .says-btn svg { width: 16px; height: 16px; }
+  .says-btn:hover { background: var(--accent); color: #111; border-color: var(--accent); }
+  .says-btn:active { transform: translateY(1px); }
+  @media (prefers-reduced-motion: reduce) { .says { scroll-behavior: auto; } }
   .says figure { margin: 0; display: grid; gap: var(--s-3); align-content: start; }
   .says blockquote { margin: 0; font: var(--display-weight) 24px/1.3 var(--font-display); letter-spacing: -0.02em; }
   .says figcaption { color: var(--muted); }
@@ -81,6 +90,14 @@
   }
   @media (max-width: 639px) { .app-rate strong { font-size: 18px; } .closing__links { gap: var(--s-4); } .says blockquote { font-size: 22px; } }
   @media (max-width: 479px) { .stores .rows > li { grid-template-columns: 1fr; } .stores .rows__value { grid-column: 1; grid-row: auto; text-align: left; max-width: none; } }
+  /* rodapé compacto: ocupa só o que precisa */
+  .footer--compact { padding-block: var(--s-8) var(--s-5); }
+  @media (max-width: 1023px) { .footer--compact { padding-bottom: calc(var(--s-5) + 96px); } }
+  .foot-cta { display: flex; flex-wrap: wrap; gap: var(--s-5) var(--s-7); align-items: center; justify-content: space-between; padding-bottom: var(--s-7); margin-bottom: var(--s-7); border-bottom: 1px solid var(--line); }
+  .foot-cta h2 { font: var(--display-weight) clamp(24px, 3vw, 32px)/1.1 var(--font-display); letter-spacing: -0.02em; font-weight: 500; margin-bottom: var(--s-2); }
+  .footer--compact .closing__links { display: grid; gap: var(--s-6); }
+  .footer--compact .footer__legal { margin-top: 0; padding-top: var(--s-4); }
+  .footer--compact .credits ol { margin: var(--s-2) 0 0; padding-left: 0; list-style: none; display: grid; gap: var(--s-1); }
   /* créditos em português */
   .credits > summary::after { content: "Ver"; }
   .credits[open] > summary::after { content: "Ocultar"; }
@@ -162,7 +179,9 @@
         </div>
         <div class="span-6 start-7 dept-photos">
           <img class="dept-wide" src="assets/img/hort-mercado.webp" width="1176" height="540" alt="Parede de frutas empilhadas em bancas: laranjas, maçãs, abacaxis, melões, uvas e mangas" data-source="stand-in" data-subject="fruit stalls">
-          <img src="assets/img/hort-a.webp" width="564" height="423" alt="Cestas de pimentas de várias cores e tamanhos numa banca de feira" data-source="stand-in" data-subject="peppers">
+          <img src="assets/img/dept-acougue.webp" width="960" height="720" alt="Bife de contrafilé cru, temperado, sobre uma tábua de madeira" data-source="stand-in" data-subject="steak">
+          <img src="assets/img/dept-padaria.webp" width="960" height="720" alt="Cestas de pães rústicos, baguetes e bolos sobre uma bancada de madeira" data-source="stand-in" data-subject="bread">
+          <img src="assets/img/dept-adega.webp" width="960" height="720" alt="Corredor de adega com garrafas de vinho deitadas em nichos de pedra" data-source="stand-in" data-subject="wine cellar">
           <img src="assets/img/hort-b.webp" width="564" height="423" alt="Potes de conserva de pimentas e frutas amarelas com tampas xadrez" data-source="stand-in" data-subject="preserves">
         </div>
       </div>
@@ -178,8 +197,8 @@
         </div>
         <div class="app-side">
           <div class="app-badges">
-            <a href="https://play.google.com/store/apps/details?id=com.crescevendas.petromais&amp;hl=pt_BR" aria-label="Baixar o Petro+ na Google Play"><img src="assets/brand/badge-google.png" alt="Disponível na Google Play" width="166" height="52"></a>
-            <a href="https://apps.apple.com/br/app/petro/id6504097963" aria-label="Baixar o Petro+ na App Store"><img src="assets/brand/badge-apple.png" alt="Baixar na App Store" width="166" height="52"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.crescevendas.petromais&amp;hl=pt_BR" aria-label="Baixar o Petro+ na Google Play"><img src="assets/brand/badge-google.png" alt="Disponível na Google Play" width="171" height="52"></a>
+            <a href="https://apps.apple.com/br/app/petro/id6504097963" aria-label="Baixar o Petro+ na App Store"><img src="assets/brand/badge-apple.png" alt="Baixar na App Store" width="171" height="52"></a>
           </div>
         </div>
       </div>
@@ -195,17 +214,23 @@
           <p class="app-rate"><strong>4,68</strong><span>de 5, em 107 avaliações na Google Play</span></p>
           <a class="link" href="https://play.google.com/store/apps/details?id=com.crescevendas.petromais&amp;hl=pt_BR">Ver as avaliações na Google Play</a>
         </div>
-        <div class="says">
-          <figure>
-            <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
-            <blockquote>“esse mercado é maravilhoso, tudo sempre fresquinho e a qualidade é excelente...”</blockquote>
-            <figcaption>Lusimar F., abril de 2025</figcaption>
-          </figure>
-          <figure>
-            <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
-            <blockquote>“Lugar agradável, preços razoáveis, boas promoções.”</blockquote>
-            <figcaption>Andrea B., setembro de 2024</figcaption>
-          </figure>
+        <div class="says-wrap">
+          <div class="says" id="says" role="group" aria-label="Avaliações do app Petro+ na Google Play" tabindex="0">
+            <figure>
+              <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>“esse mercado é maravilhoso, tudo sempre fresquinho e a qualidade é excelente...”</blockquote>
+              <figcaption>Lusimar F., abril de 2025</figcaption>
+            </figure>
+            <figure>
+              <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>“Lugar agradável, preços razoáveis, boas promoções.”</blockquote>
+              <figcaption>Andrea B., setembro de 2024</figcaption>
+            </figure>
+          </div>
+          <div class="says-nav">
+            <button type="button" class="says-btn" data-dir="-1" aria-label="Avaliação anterior" aria-controls="says"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="says-btn" data-dir="1" aria-label="Próxima avaliação" aria-controls="says"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
         </div>
       </div>
     </div>
@@ -224,6 +249,7 @@
             <li><span class="rows__name">Pets em Nogueira<small>A loja aceita animais, com carrinho especial para eles.</small></span></li>
             <li><span class="rows__name"><a class="link" href="https://www.openstreetmap.org/search?query=Rua%20do%20Imperador%20Centro%20Petr%C3%B3polis">PetroPet</a><small>Produtos para pets na Rua do Imperador, Centro.</small></span></li>
           </ul>
+          <div class="btn-row" style="margin-top:var(--s-6)"><a class="btn btn--primary" href="#app">Baixar o app Petro+<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
         <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.4"><img src="assets/img/petropet-1200.webp" width="1220" height="614" alt="Fachada da PetroPet, com o letreiro azul e vermelho e a porta de vidro aberta" data-source="client" data-subject="shopfront"></figure>
       </div>
@@ -231,11 +257,14 @@
   </section>
 </main>
 
-<footer class="footer closing" id="contato" aria-labelledby="close-h">
+<footer class="footer footer--compact" id="contato" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Baixe o app Petro+</h2><p>Ofertas pelo seu perfil de compras, de graça no Android e no iPhone.</p></div>
-      <a class="btn btn--primary" href="#app">Baixar o app Petro+<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="foot-cta">
+      <div><h2 id="close-h">Baixe o app Petro+</h2><p>Ofertas pelo seu perfil de compras, de graça no Android e no iPhone.</p></div>
+      <div class="app-badges">
+        <a href="https://play.google.com/store/apps/details?id=com.crescevendas.petromais&amp;hl=pt_BR" aria-label="Baixar o Petro+ na Google Play"><img src="assets/brand/badge-google.png" alt="Disponível na Google Play" width="171" height="52"></a>
+        <a href="https://apps.apple.com/br/app/petro/id6504097963" aria-label="Baixar o Petro+ na App Store"><img src="assets/brand/badge-apple.png" alt="Baixar na App Store" width="171" height="52"></a>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -262,7 +291,7 @@
             <li>Lojas, horário e serviços: site petrofrutas.com.br.</li>
             <li>Nogueira (1.000 m², estacionamento, caixas, padaria, adega) e os 23 anos de loja: ASSERJ, 8 de maio de 2026.</li>
             <li>Nota 4,68 e avaliações: Petro+ na Google Play, consulta de dezembro de 2026.</li>
-            <li>Fotos de hortifruti: Wilfredo Rodríguez (CC BY-SA 4.0), Sintegrity (CC BY-SA 4.0) e Leandro Moura/MTur (domínio público), via Wikimedia Commons.</li>
+            <li>Fotos de departamentos, via Wikimedia Commons: Wilfredo Rodríguez (CC BY-SA 4.0), Ted Eytan (CC BY-SA 2.0), Drew Coffman (CC0), Furkan Akkurt (CC BY-SA 4.0) e Leandro Moura/MTur (domínio público).</li>
           </ol>
         </details>
       </div>
@@ -276,5 +305,10 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+(function(){var el=document.getElementById('says');if(!el)return;
+document.querySelectorAll('.says-btn').forEach(function(b){b.addEventListener('click',function(){el.scrollBy({top:el.clientHeight*Number(b.dataset.dir),behavior:'smooth'});});});
+})();
+</script>
 </body>
 </html>

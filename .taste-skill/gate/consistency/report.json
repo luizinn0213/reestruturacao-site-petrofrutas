@@ -1,13 +1,13 @@
 {
  "page": "/home/user/reestruturacao-site-petrofrutas/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-03T15:56:38.803Z",
+ "at": "2026-12-03T19:04:43.842Z",
  "out": "/home/user/reestruturacao-site-petrofrutas/.taste-skill/gate/consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 9,
+   "screens": 8,
    "held": 0,
    "errors": [],
    "findings": [
@@ -28,7 +28,7 @@
      "text": "Serviços das lojas",
      "msg": "\"Serviços das lojas\" names no product, part, place or section (the one brand line a page may have)",
      "stop": 5,
-     "crop": "1440-08-copy-headings.jpg",
+     "crop": "1440-07-copy-headings.jpg",
      "fix": "name the thing in every heading: the product, a part, the place or a section noun"
     },
     {
@@ -44,41 +44,21 @@
     {
      "check": "section-gaps",
      "sev": "WARN",
-     "sel": "section#departamentos / section#app",
+     "sel": "section#servicos / footer#contato",
      "text": "",
-     "stop": 3,
-     "msg": "236px between these sections, -31% against the median 342px of gaps at a change of ground",
-     "crop": "1440-06-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
-    },
-    {
-     "check": "section-gaps",
-     "sev": "WARN",
-     "sel": "section#app / section#servicos",
-     "text": "",
-     "stop": 5,
-     "msg": "465px between these sections, +36% against the median 342px of gaps at a change of ground",
-     "crop": "1440-09-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
-    },
-    {
-     "check": "section-gaps",
-     "sev": "WARN",
-     "sel": "section#app / section#servicos",
-     "text": "",
-     "stop": 5,
-     "msg": "uneven space at the edge of a band: 120px outside its edge, 345px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "1440-10-section-gaps.jpg",
+     "stop": 6,
+     "msg": "194px between these sections, -35% against the median 299px",
+     "crop": "1440-08-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "photo-set",
      "sev": "WARN",
-     "sel": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img:nth-of-type(3)",
+     "sel": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img:nth-of-type(5)",
      "text": "hort-b.webp",
      "stop": 3,
-     "msg": "6 photographs in more than one look: saturation from 0.28 to 0.83; warm and cool photographs mixed (b* -6 to +51); the odd one out is hort-b.webp",
-     "crop": "1440-07-photo-set.jpg",
+     "msg": "6 photographs in more than one look: saturation from 0.17 to 0.83; warm and cool photographs mixed (b* -6 to +51); the odd one out is hort-b.webp",
+     "crop": "1440-06-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
     },
     {
@@ -116,9 +96,9 @@
      "sev": "WARN",
      "sel": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img.dept-wide",
      "text": "picture hort-mercado.webp",
-     "msg": "the picture hort-mercado.webp is nearly empty at 1440px: 1 colour in its 588x270px, 0.1% one colour (a thin line drawing or a logo can be this plain: look at it)",
-     "stop": 11,
-     "crop": "1440-11-visual-empty.jpg",
+     "msg": "the picture hort-mercado.webp is nearly empty at 1440px: 2 colours in its 588x190px, 0.1% one colour (a thin line drawing or a logo can be this plain: look at it)",
+     "stop": 9,
+     "crop": "1440-09-visual-empty.jpg",
      "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame"
     },
     {
@@ -135,19 +115,96 @@
      "sev": "WARN",
      "sel": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
      "text": "baixar o app petro+",
-     "stop": 12,
+     "stop": 10,
      "msg": "\"baixar o app petro+\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-12-action-repeat.jpg",
+     "crop": "1440-10-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer#contato",
+     "text": "Baixe o app Petro+Ofertas pelo seu perfi",
+     "msg": "the section is 556px tall (0.6 screens), 344px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "1440-rhythm-01-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer#contato",
+     "text": "Baixe o app Petro+Ofertas pelo seu perfi",
+     "msg": "the section's content does not fit it: its lowest content ends 529px below its top, past 484px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "div#says",
+     "text": "★★★★★ “esse mercado é maravilhoso, tudo ",
+     "msg": "scroll-snap-type: y mandatory on \"★★★★★ “esse mercado é maravilhos\": sections are one or two screens by their height and padding, the scroll is the browser's own (SR-2)",
+     "fix": "take scroll-snap-type off (html, body and every scroller): sections are one or two screens by height and padding, never snapped",
+     "rule": "SR-2 T-snap"
     },
     {
      "check": "section-height",
      "sev": "WARN",
      "sel": "main#top",
      "text": "",
-     "msg": "the page is 7 screens long (6300px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+     "msg": "the page is 6.6 screens long (5956px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
      "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
      "rule": "SR-2 T-total"
+    },
+    {
+     "check": "section-air",
+     "sev": "FAIL",
+     "sel": "footer#contato > div.wrap > div.foot-cta",
+     "text": "Baixe o app Petro+Ofertas pelo seu perfi",
+     "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+     "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+     "rule": "SR-3 T-dividers",
+     "crop": "1440-rhythm-02-section-air.jpg"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "section#servicos",
+     "text": "Serviços das lojas Retirada e entregaRet",
+     "msg": "the screen at scroll 5056px (the top of section 6) shows 272px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views",
+     "crop": "1440-rhythm-03-one-section.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer#contato",
+     "text": "Baixe o app Petro+Ofertas pelo seu perfi",
+     "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure",
+     "crop": "1440-rhythm-04-container-edges.jpg"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "footer#contato > div.wrap > div.foot-cta",
+     "text": "Baixe o app Petro+Ofertas pelo seu perfi",
+     "msg": "the two columns of the split start 10px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+     "fix": "top-align both columns of the split (align-items: start)",
+     "rule": "SR-8 T-mode",
+     "crop": "1440-rhythm-05-split-pair.jpg"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "footer#contato > div.wrap > div.foot-cta",
+     "text": "Baixe o app Petro+Ofertas pelo seu perfi",
+     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 963, the first split's at 732; its right column starts at x 963, on none of the split lines 732 (k=6) (SR-8)",
+     "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+     "rule": "SR-8 T-pair"
     }
    ],
    "glAsked": 0
@@ -190,6 +247,16 @@
      "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
     },
     {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "section#servicos",
+     "text": "Serviços das lojas",
+     "msg": "pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 8,
+     "crop": "390-09-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
      "check": "cta",
      "sev": "WARN",
      "sel": "section#departamentos",
@@ -202,11 +269,31 @@
     {
      "check": "section-gaps",
      "sev": "WARN",
+     "sel": "section#departamentos / section#app",
+     "text": "",
+     "stop": 5,
+     "msg": "684px between these sections, +25% against the median 546px of gaps at a change of ground",
+     "crop": "390-07-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#app / section#servicos",
+     "text": "",
+     "stop": 13,
+     "msg": "273px between these sections, -50% against the median 546px of gaps at a change of ground",
+     "crop": "390-12-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
      "sel": "section#servicos / footer#contato",
      "text": "",
      "stop": 14,
-     "msg": "823px between these sections, +51% against the median 546px",
-     "crop": "390-09-section-gaps.jpg",
+     "msg": "716px between these sections, +31% against the median 546px",
+     "crop": "390-13-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
@@ -215,8 +302,8 @@
      "sel": "section#departamentos / section#app",
      "text": "",
      "stop": 5,
-     "msg": "uneven space at the edge of a band: 201px outside its edge, 97px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-     "crop": "390-06-section-gaps.jpg",
+     "msg": "uneven space at the edge of a band: 587px outside its edge, 97px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+     "crop": "390-08-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
@@ -230,13 +317,23 @@
      "crop": "390-04-proximity.jpg"
     },
     {
+     "check": "proximity",
+     "sev": "WARN",
+     "sel": "section#servicos > div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end",
+     "text": "Retirada e entrega Retire na loja o que você ped",
+     "msg": "stacked at this width, the visual starts 12px under the text and buttons above it (\"Retirada e entrega Retire na l\"): it reads glued to them",
+     "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+     "stop": 9,
+     "crop": "390-10-proximity.jpg"
+    },
+    {
      "check": "photo-set",
      "sev": "WARN",
-     "sel": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img:nth-of-type(3)",
+     "sel": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img:nth-of-type(5)",
      "text": "hort-b.webp",
-     "stop": 5,
-     "msg": "7 photographs in more than one look: saturation from 0.27 to 0.83; the odd one out is hort-b.webp",
-     "crop": "390-07-photo-set.jpg",
+     "stop": 4,
+     "msg": "10 photographs in more than one look: lightness from 0.33 to 0.70; saturation from 0.15 to 0.82; the odd one out is hort-b.webp",
+     "crop": "390-06-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
     },
     {
@@ -244,9 +341,9 @@
      "sev": "WARN",
      "sel": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img.dept-wide",
      "text": "picture hort-mercado.webp",
-     "msg": "the picture hort-mercado.webp is nearly empty at 390px: 5 colours in its 342x157px, 1.3% one colour (a thin line drawing or a logo can be this plain: look at it)",
+     "msg": "the picture hort-mercado.webp is nearly empty at 390px: 4 colours in its 342x111px, 1.8% one colour (a thin line drawing or a logo can be this plain: look at it)",
      "stop": 15,
-     "crop": "390-10-visual-empty.jpg",
+     "crop": "390-14-visual-empty.jpg",
      "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame"
     },
     {
@@ -254,9 +351,9 @@
      "sev": "WARN",
      "sel": "section#servicos",
      "text": "Serviços das lojas",
-     "msg": "40% of the section is empty: 608px under its last (img), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 9,
-     "crop": "390-08-empty-area.jpg",
+     "msg": "35% of the section is empty: 528px under its last (img), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 10,
+     "crop": "390-11-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     }
    ],
@@ -297,8 +394,8 @@
   "findings": []
  },
  "counts": {
-  "FAIL": 1,
-  "WARN": 23
+  "FAIL": 9,
+  "WARN": 25
  },
  "checks": {
   "assets": "PASS",
@@ -331,7 +428,7 @@
   "reduced-motion": "not checked",
   "hidden-content": "PASS",
   "webgl": "PASS",
-  "no-visual": "PASS",
+  "no-visual": "WARN",
   "text-only": "PASS",
   "card-visual": "PASS",
   "hidden-visual": "not checked",
@@ -414,13 +511,13 @@
   "company-number": "PASS",
   "phone-number": "PASS",
   "hero-screen": "PASS",
-  "section-height": "WARN",
-  "section-air": "PASS",
-  "one-section": "PASS",
+  "section-height": "FAIL",
+  "section-air": "FAIL",
+  "one-section": "FAIL",
   "one-heading": "PASS",
-  "container-edges": "PASS",
+  "container-edges": "FAIL",
   "row-lines": "PASS",
-  "split-pair": "PASS",
+  "split-pair": "FAIL",
   "motion-layer": "PASS",
   "count-text": "PASS",
   "loop-cycle": "PASS",

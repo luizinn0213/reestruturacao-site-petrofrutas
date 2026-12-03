@@ -1,43 +1,45 @@
 {
- "start": "2026-12-03T14:35:20.461Z",
- "round": 1,
+ "start": "2026-12-03T19:00:19.867Z",
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "pass",
+ "status": "open",
  "history": [
   {
-   "at": "2026-12-03T15:58:31.438Z",
+   "at": "2026-12-03T19:02:11.952Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 1,
+   "fails": 11,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-03T15:58:38.916Z",
+   "at": "2026-12-03T19:02:15.819Z",
    "mode": "manual",
-   "status": "pass",
-   "fails": 0,
+   "status": "fail",
+   "fails": 11,
    "round": 1,
    "reused": true,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-03T15:59:25.511Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
+   "at": "2026-12-03T19:04:26.835Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 8,
+   "round": 2,
+   "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-03T15:59:35.120Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": true
+   "at": "2026-12-03T19:06:32.237Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 6,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
   }
  ],
  "max": 3,
@@ -49,18 +51,114 @@
   "category": "rede de supermercados e hortifruti em Petrópolis",
   "primary": "Baixar o app Petro+",
   "rounds": 3,
-  "start": "2026-12-03T14:35:20.461Z",
+  "start": "2026-12-03T19:00:19.867Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "70a76200caa7dd9d:da39a3ee",
+ "roundKey": "8dc5613fa8b538d2:45434b55",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "70a76200caa7dd9d",
+ "fp": "8dc5613fa8b538d2",
  "page": "index.html",
  "found": {
   "fails": [
+   {
+    "check": "section-height",
+    "where": "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+    "msg": "the section is 556px tall (0.6 screens), 344px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#says \"★★★★★ “esse mercado é maravilhoso, tudo \"",
+    "msg": "scroll-snap-type: y mandatory on \"★★★★★ “esse mercado é maravilhos\": sections are one or two screens by their height and padding, the scroll is the browser's own (SR-2)",
+    "fix": "take scroll-snap-type off (html, body and every scroller): sections are one or two screens by height and padding, never snapped",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#says \"★★★★★ “esse mercado é maravilhoso, tudo \""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+    "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#servicos \"Serviços das lojas Retirada e entregaRet\"",
+    "msg": "the screen at scroll 5056px (the top of section 6) shows 272px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#servicos \"Serviços das lojas Retirada e entregaRet\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+    "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+    "msg": "the two columns of the split start 10px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\""
+    ]
+   },
    {
     "check": "section-gaps",
     "where": "main#top > section.hero.hero--photo / section#lojas",
@@ -112,8 +210,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#departamentos / section#app",
-    "msg": "236px between these sections, -31% against the median 342px of gaps at a change of ground",
+    "where": "section#servicos / footer#contato",
+    "msg": "194px between these sections, -35% against the median 299px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440,
@@ -122,19 +220,9 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#app / section#servicos",
-    "msg": "465px between these sections, +36% against the median 342px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "photo-set",
-    "where": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img:nth-of-type(3) \"hort-b.webp\"",
-    "msg": "6 photographs in more than one look: saturation from 0.28 to 0.83; warm and cool photographs mixed (b* -6 to +51); the odd one out is hort-b.webp",
+    "where": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img:nth-of-type(5) \"hort-b.webp\"",
+    "msg": "6 photographs in more than one look: saturation from 0.17 to 0.83; warm and cool photographs mixed (b* -6 to +51); the odd one out is hort-b.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      1440,
@@ -175,7 +263,7 @@
    {
     "check": "visual-empty",
     "where": "div.wrap > div.grid.grid--top > div.span-6.start-7 > img.dept-wide \"picture hort-mercado.webp\"",
-    "msg": "the picture hort-mercado.webp is nearly empty at 1440px: 1 colour in its 588x270px, 0.1% one colour (a thin line drawing or a logo can be this plain: look at it)",
+    "msg": "the picture hort-mercado.webp is nearly empty at 1440px: 2 colours in its 588x190px, 0.1% one colour (a thin line drawing or a logo can be this plain: look at it)",
     "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
     "widths": [
      1440,
@@ -206,7 +294,7 @@
    {
     "check": "section-height",
     "where": "main#top",
-    "msg": "the page is 7 screens long (6300px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+    "msg": "the page is 6.6 screens long (5956px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
     "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
     "widths": [
      1440
@@ -224,6 +312,16 @@
     "from": "consistency"
    },
    {
+    "check": "no-visual",
+    "where": "section#servicos \"Serviços das lojas\"",
+    "msg": "pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "cta",
     "where": "section#departamentos \"Hortifruti, açougue, padaria e adega\"",
     "msg": "a section over 1.5 screens long with no link or button in it",
@@ -235,8 +333,18 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#servicos / footer#contato",
-    "msg": "823px between these sections, +51% against the median 546px",
+    "where": "section#departamentos / section#app",
+    "msg": "684px between these sections, +25% against the median 546px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#app / section#servicos",
+    "msg": "273px between these sections, -50% against the median 546px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -254,9 +362,19 @@
     "from": "consistency"
    },
    {
+    "check": "proximity",
+    "where": "section#servicos > div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end \"Retirada e entrega Retire na loja o que \"",
+    "msg": "stacked at this width, the visual starts 12px under the text and buttons above it (\"Retirada e entrega Retire na l\"): it reads glued to them",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "empty-area",
     "where": "section#servicos \"Serviços das lojas\"",
-    "msg": "40% of the section is empty: 608px under its last (img), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "msg": "35% of the section is empty: 528px under its last (img), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
@@ -266,11 +384,108 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 109,
+   "consistency": 105,
    "layout": 4
   }
  },
- "open": [],
+ "open": [
+  {
+   "check": "section-height",
+   "where": "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+   "msg": "the section is 556px tall (0.6 screens), 344px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#says \"★★★★★ “esse mercado é maravilhoso, tudo \"",
+   "msg": "scroll-snap-type: y mandatory on \"★★★★★ “esse mercado é maravilhos\": sections are one or two screens by their height and padding, the scroll is the browser's own (SR-2)",
+   "fix": "take scroll-snap-type off (html, body and every scroller): sections are one or two screens by height and padding, never snapped",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#says \"★★★★★ “esse mercado é maravilhoso, tudo \""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+   "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#servicos \"Serviços das lojas Retirada e entregaRet\"",
+   "msg": "the screen at scroll 5056px (the top of section 6) shows 272px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#servicos \"Serviços das lojas Retirada e entregaRet\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+   "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer#contato \"Baixe o app Petro+Ofertas pelo seu perfi\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\"",
+   "msg": "the two columns of the split start 10px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "footer#contato > div.wrap > div.foot-cta \"Baixe o app Petro+Ofertas pelo seu perfi\""
+   ]
+  }
+ ],
  "waived": [
   {
    "check": "section-gaps",
@@ -290,6 +505,7 @@
    "reason": "At 390 the photo hero ends in its own text block and the stores list starts on the next screen; the median is inflated by two-screen sections that the rhythm rule itself requires."
   }
  ],
- "warnCount": 18,
- "at": "2026-12-03T15:58:38.916Z"
+ "warnCount": 20,
+ "at": "2026-12-03T19:06:32.237Z",
+ "openTold": true
 }
