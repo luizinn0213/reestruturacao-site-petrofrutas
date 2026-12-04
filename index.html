@@ -98,6 +98,66 @@
   .footer--compact .closing__links { display: grid; gap: var(--s-6); }
   .footer--compact .footer__legal { margin-top: 0; padding-top: var(--s-4); }
   .footer--compact .credits ol { margin: var(--s-2) 0 0; padding-left: 0; list-style: none; display: grid; gap: var(--s-1); }
+
+  /* ---- interação: seletor de lojas ---- */
+  .store-pick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: start; }
+  .store-list { display: grid; border-top: 1px solid var(--line); }
+  .store-tab { display: grid; gap: 2px; text-align: left; padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5); background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; font: inherit; cursor: pointer; transition: background .2s cubic-bezier(.23,1,.32,1), border-color .2s cubic-bezier(.23,1,.32,1), transform .16s cubic-bezier(.23,1,.32,1); }
+  .store-tab__name { font: var(--display-weight) 30px/1.1 var(--font-display); letter-spacing: -0.02em; font-weight: 500; }
+  .store-tab__addr { color: var(--muted); font-size: var(--t-small); }
+  .store-tab[aria-selected="true"] { background: var(--surface); border-left-color: var(--accent); }
+  .store-tab:active { transform: scale(.985); }
+  @media (hover: hover) and (pointer: fine) { .store-tab:hover { background: var(--surface); } }
+  .store-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .store-panel { display: grid; }
+  .store-slide { grid-area: 1 / 1; display: grid; gap: var(--s-4); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .28s cubic-bezier(.23,1,.32,1), transform .28s cubic-bezier(.23,1,.32,1); }
+  .store-slide[hidden] { display: grid; visibility: hidden; }
+  .store-slide.is-active { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+  .store-visual { aspect-ratio: 16 / 9; overflow: hidden; background: var(--accent); }
+  .store-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .store-type { height: 100%; display: grid; align-content: space-between; padding: var(--s-5); color: var(--accent-ink, #111); }
+  .store-type span { font-size: var(--t-small); font-weight: 500; }
+  .store-type strong { font: var(--display-weight) clamp(40px, 6vw, 88px)/.95 var(--font-display); letter-spacing: -0.04em; font-weight: 500; }
+  .store-body { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-5); align-items: end; justify-content: space-between; }
+  .store-addr { font: var(--display-weight) 22px/1.2 var(--font-display); letter-spacing: -0.01em; margin-bottom: var(--s-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: 0; }
+  .chips li { padding: 4px 10px; border: 1px solid var(--line-strong, var(--line)); font-size: var(--t-small); }
+  .chips li:first-child { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  @media (max-width: 1023px) { .store-pick { grid-template-columns: 1fr; gap: var(--s-5); } .store-list { grid-template-columns: repeat(2, minmax(0,1fr)); } .store-tab__name { font-size: 22px; } .store-tab:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (max-width: 479px) { .store-list { grid-template-columns: 1fr; } .store-tab { padding-block: var(--s-3); } }
+  /* ---- departamentos em sanfona ---- */
+  .dept-acc { display: flex; gap: var(--s-2); height: clamp(380px, 62svh, 560px); }
+  .dept { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 0; padding: 0; color: #fff; text-align: left; font: inherit; cursor: pointer; background: #222; transition: flex-grow .5s cubic-bezier(.77,0,.175,1); }
+  .dept.is-active { flex-grow: 5; cursor: default; }
+  .dept img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .dept:not(.is-active) img { transform: scale(1.06); }
+  .dept::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,18,8,.78), rgba(10,18,8,.05) 60%); transition: opacity .3s; }
+  .dept:not(.is-active)::after { background: linear-gradient(to top, rgba(10,18,8,.85), rgba(10,18,8,.35) 70%); }
+  .dept__label { position: absolute; z-index: 1; left: var(--s-4); bottom: var(--s-4); font: var(--display-weight) 40px/1.05 var(--font-display); letter-spacing: -0.03em; font-weight: 500; transition: transform .4s cubic-bezier(.23,1,.32,1); }
+  .dept:not(.is-active) .dept__label { writing-mode: vertical-rl; transform: rotate(180deg); left: 50%; margin-left: -.55em; font-size: 22px; }
+  .dept__desc { position: absolute; z-index: 1; left: var(--s-4); right: var(--s-4); bottom: calc(var(--s-4) + 40px); max-width: 38ch; font-size: var(--t-body, 16px); line-height: 1.4; opacity: 0; transform: translateY(8px); transition: opacity .25s cubic-bezier(.23,1,.32,1), transform .3s cubic-bezier(.23,1,.32,1); }
+  .dept.is-active .dept__desc { opacity: 1; transform: none; transition-delay: .18s; }
+  .dept:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  @media (max-width: 767px) { .dept-acc { flex-direction: column; height: auto; } .dept { flex: none; height: 64px; transition: height .45s cubic-bezier(.77,0,.175,1); } .dept.is-active { height: 280px; } .dept:not(.is-active) .dept__label { writing-mode: horizontal-tb; transform: none; left: var(--s-4); margin: 0; bottom: 20px; font-size: 20px; } .dept__desc { bottom: calc(var(--s-4) + 44px); } .dept.is-active .dept__label { font-size: 30px; } .svc { gap: var(--s-3); padding: var(--s-4) var(--s-5); } }
+  /* ---- serviços em cartões ---- */
+  .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .svc { position: relative; display: grid; align-content: space-between; gap: var(--s-5); min-height: 190px; padding: var(--s-5); background: var(--surface); color: var(--ink); text-decoration: none; transition: background .22s cubic-bezier(.23,1,.32,1), transform .22s cubic-bezier(.23,1,.32,1); }
+  .svc__tag { font-size: var(--t-small); color: var(--muted); font-weight: 500; transition: color .22s; }
+  .svc__t { display: block; font: var(--display-weight) 26px/1.1 var(--font-display); letter-spacing: -0.02em; font-weight: 500; margin-bottom: var(--s-1); }
+  .svc__d { display: block; color: var(--muted); font-size: var(--t-small); line-height: 1.45; transition: color .22s; }
+  @media (hover: hover) and (pointer: fine) { a.svc:hover { background: var(--accent); transform: translateY(-2px); } a.svc:hover .svc__tag, a.svc:hover .svc__d { color: #111; } }
+  a.svc:active { transform: scale(.985); }
+  a.svc:focus-visible, .svc__photo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .svc--photo { padding: 0; margin: 0; overflow: hidden; background: #222; color: #fff; }
+  .svc--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .svc__photo-link { position: relative; z-index: 1; display: grid; align-content: end; gap: var(--s-1); min-height: 190px; padding: var(--s-5); color: #fff; text-decoration: none; background: linear-gradient(to top, rgba(10,18,8,.92), rgba(10,18,8,.35) 75%); }
+  .svc--photo .svc__tag, .svc--photo .svc__d { color: rgba(255,255,255,.88); }
+  @media (max-width: 1023px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .svc-grid { grid-template-columns: 1fr; } .svc { min-height: 0; } }
+  /* ---- app: telas respondem ao ponteiro ---- */
+  @media (hover: hover) and (pointer: fine) { .app-shots img { transition: transform .35s cubic-bezier(.23,1,.32,1); } .app-shots img:hover { transform: translateY(-8px); } }
+  /* ---- menu: seção atual ---- */
+  .nav__link[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
   /* créditos em português */
   .credits > summary::after { content: "Ver"; }
   .credits[open] > summary::after { content: "Ocultar"; }
@@ -145,18 +205,51 @@
   <section class="section stores" id="lojas" data-place="visit" aria-labelledby="lojas-h">
     <div class="wrap">
       <div class="section-head"><h2 id="lojas-h">Cinco supermercados em Petrópolis</h2></div>
-      <div class="grid grid--top">
-        <div class="span-6 visit">
-          <ul class="rows">
-            <li><span class="rows__name"><a class="link" href="https://www.openstreetmap.org/search?query=Nogueira%20Petr%C3%B3polis">Nogueira</a><small>Aberta em maio de 2026, com 1.000 m²</small></span><span class="rows__value">bairro Nogueira</span></li>
-            <li><span class="rows__name"><a class="link" href="https://www.openstreetmap.org/search?query=Rua%20Paulo%20Barbosa%20Centro%20Petr%C3%B3polis">Paulo Barbosa</a></span><span class="rows__value">Rua Paulo Barbosa, Centro</span></li>
-            <li><span class="rows__name"><a class="link" href="https://www.openstreetmap.org/search?query=Pra%C3%A7a%20da%20Inconfid%C3%AAncia%20Centro%20Petr%C3%B3polis">Inconfidência</a></span><span class="rows__value">Praça da Inconfidência, Centro</span></li>
-            <li><span class="rows__name"><a class="link" href="https://www.openstreetmap.org/search?query=Pra%C3%A7a%20Dr.%20S%C3%A1%20Earp%20Filho%20Centro%20Petr%C3%B3polis">Teresa</a></span><span class="rows__value">Praça Dr. Sá Earp Filho, Centro</span></li>
-            <li><span class="rows__name"><a class="link" href="https://www.openstreetmap.org/search?query=Rua%20%C3%82ngelo%20Jo%C3%A3o%20Brand%20Independ%C3%AAncia%20Petr%C3%B3polis">Independência</a></span><span class="rows__value">Rua Ângelo João Brand, Independência</span></li>
-          </ul>
-          <p class="visit__note">Todas as lojas funcionam até as 21h.</p>
+      <div class="store-pick">
+        <div class="store-list" role="tablist" aria-label="Escolha a loja" aria-orientation="vertical">
+            <button class="store-tab" type="button" role="tab" id="st-t0" aria-controls="st-p0" aria-selected="true" tabindex="0"><span class="store-tab__name">Nogueira</span><span class="store-tab__addr">Bairro Nogueira</span></button>
+            <button class="store-tab" type="button" role="tab" id="st-t1" aria-controls="st-p1" aria-selected="false" tabindex="-1"><span class="store-tab__name">Paulo Barbosa</span><span class="store-tab__addr">Rua Paulo Barbosa, Centro</span></button>
+            <button class="store-tab" type="button" role="tab" id="st-t2" aria-controls="st-p2" aria-selected="false" tabindex="-1"><span class="store-tab__name">Inconfidência</span><span class="store-tab__addr">Praça da Inconfidência, Centro</span></button>
+            <button class="store-tab" type="button" role="tab" id="st-t3" aria-controls="st-p3" aria-selected="false" tabindex="-1"><span class="store-tab__name">Teresa</span><span class="store-tab__addr">Praça Dr. Sá Earp Filho, Centro</span></button>
+            <button class="store-tab" type="button" role="tab" id="st-t4" aria-controls="st-p4" aria-selected="false" tabindex="-1"><span class="store-tab__name">Independência</span><span class="store-tab__addr">Rua Ângelo João Brand, Independência</span></button>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.25" data-moment="picture-develops"><img src="assets/img/loja-independencia-1280.webp" width="1280" height="560" alt="Loja Petro Frutas do Independência vista da rua, com a fachada de telhas laranja e os cartazes de ofertas" data-source="client" data-subject="shopfront"></figure>
+        <div class="store-panel">
+          <div class="store-slide is-active" role="tabpanel" id="st-p0" aria-labelledby="st-t0">
+            <div class="store-visual"><img src="assets/img/hero-nogueira-1280.webp" width="1280" height="720" alt="Fachada da loja de Nogueira, com o letreiro verde e laranja e os clientes na porta" data-source="client" data-subject="shopfront" loading="lazy"></div>
+            <div class="store-body">
+              <div><p class="store-addr">Bairro Nogueira</p><ul class="chips"><li>Aberta até as 21h</li><li>1.000 m²</li><li>50 vagas</li><li>10 caixas + 4 de autoatendimento</li><li>Padaria</li><li>Adega</li><li>Aceita pets</li></ul></div>
+              <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Nogueira%20Petr%C3%B3polis">Como chegar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            </div>
+          </div>
+          <div class="store-slide" role="tabpanel" id="st-p1" aria-labelledby="st-t1" hidden>
+            <div class="store-visual"><div class="store-type" aria-hidden="true"><span>Supermercados Petro Frutas</span><strong>Paulo Barbosa</strong></div></div>
+            <div class="store-body">
+              <div><p class="store-addr">Rua Paulo Barbosa, Centro</p><ul class="chips"><li>Aberta até as 21h</li><li>Centro</li></ul></div>
+              <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Rua%20Paulo%20Barbosa%20Centro%20Petr%C3%B3polis">Como chegar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            </div>
+          </div>
+          <div class="store-slide" role="tabpanel" id="st-p2" aria-labelledby="st-t2" hidden>
+            <div class="store-visual"><div class="store-type" aria-hidden="true"><span>Supermercados Petro Frutas</span><strong>Inconfidência</strong></div></div>
+            <div class="store-body">
+              <div><p class="store-addr">Praça da Inconfidência, Centro</p><ul class="chips"><li>Aberta até as 21h</li><li>Centro</li></ul></div>
+              <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Pra%C3%A7a%20da%20Inconfid%C3%AAncia%20Centro%20Petr%C3%B3polis">Como chegar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            </div>
+          </div>
+          <div class="store-slide" role="tabpanel" id="st-p3" aria-labelledby="st-t3" hidden>
+            <div class="store-visual"><div class="store-type" aria-hidden="true"><span>Supermercados Petro Frutas</span><strong>Teresa</strong></div></div>
+            <div class="store-body">
+              <div><p class="store-addr">Praça Dr. Sá Earp Filho, Centro</p><ul class="chips"><li>Aberta até as 21h</li><li>Centro</li></ul></div>
+              <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Pra%C3%A7a%20Dr.%20S%C3%A1%20Earp%20Filho%20Centro%20Petr%C3%B3polis">Como chegar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            </div>
+          </div>
+          <div class="store-slide" role="tabpanel" id="st-p4" aria-labelledby="st-t4" hidden>
+            <div class="store-visual"><img src="assets/img/loja-independencia-1280.webp" width="1280" height="720" alt="Loja do Independência vista da rua, com a fachada de telhas laranja e os cartazes de ofertas" data-source="client" data-subject="shopfront" loading="lazy"></div>
+            <div class="store-body">
+              <div><p class="store-addr">Rua Ângelo João Brand, Independência</p><ul class="chips"><li>Aberta até as 21h</li><li>Independência</li></ul></div>
+              <a class="btn btn--primary" href="https://www.openstreetmap.org/search?query=Rua%20%C3%82ngelo%20Jo%C3%A3o%20Brand%20Independ%C3%AAncia%20Petr%C3%B3polis">Como chegar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -167,23 +260,32 @@
         <h2 id="dept-h">Hortifruti, açougue, padaria e adega</h2>
         <p>Começamos vendendo frutas, verduras e legumes. O hortifruti segue como a nossa referência na Região Serrana.</p>
       </div>
-      <div class="grid grid--top">
-        <div class="span-6">
-          <ul class="rows">
-            <li><span class="rows__name">Hortifruti<small>Frutas, verduras e legumes, onde a Petro Frutas nasceu.</small></span></li>
-            <li><span class="rows__name">Açougue<small>Carnes frescas para o almoço de todo dia.</small></span></li>
-            <li><span class="rows__name">Padaria<small>Em Nogueira, pão de fermentação natural, baguete com alecrim e pão rústico, feitos na loja.</small></span></li>
-            <li><span class="rows__name">Adega e frios<small>Em Nogueira, vinhos da Itália e da África do Sul, queijos holandeses e franceses e Cave Beer.</small></span></li>
-            <li><span class="rows__name">Mercearia e bebidas<small>Alimentos e itens de conveniência para a compra da semana.</small></span></li>
-          </ul>
-        </div>
-        <div class="span-6 start-7 dept-photos">
-          <img class="dept-wide" src="assets/img/hort-mercado.webp" width="1176" height="540" alt="Parede de frutas empilhadas em bancas: laranjas, maçãs, abacaxis, melões, uvas e mangas" data-source="stand-in" data-subject="fruit stalls">
-          <img src="assets/img/dept-acougue.webp" width="960" height="720" alt="Bife de contrafilé cru, temperado, sobre uma tábua de madeira" data-source="stand-in" data-subject="steak">
-          <img src="assets/img/dept-padaria.webp" width="960" height="720" alt="Cestas de pães rústicos, baguetes e bolos sobre uma bancada de madeira" data-source="stand-in" data-subject="bread">
-          <img src="assets/img/dept-adega.webp" width="960" height="720" alt="Corredor de adega com garrafas de vinho deitadas em nichos de pedra" data-source="stand-in" data-subject="wine cellar">
-          <img src="assets/img/hort-b.webp" width="564" height="423" alt="Potes de conserva de pimentas e frutas amarelas com tampas xadrez" data-source="stand-in" data-subject="preserves">
-        </div>
+      <div class="dept-acc" role="group" aria-label="Departamentos das lojas">
+        <button class="dept is-active" type="button" aria-expanded="true">
+          <img src="assets/img/hort-mercado.webp" alt="Parede de frutas empilhadas em bancas" width="960" height="720" loading="lazy" data-source="stand-in" data-subject="fruit stalls">
+          <span class="dept__label">Hortifruti</span>
+          <span class="dept__desc">Frutas, verduras e legumes, onde a Petro Frutas nasceu.</span>
+        </button>
+        <button class="dept" type="button" aria-expanded="false">
+          <img src="assets/img/dept-acougue.webp" alt="Bife cru temperado sobre uma tábua de madeira" width="960" height="720" loading="lazy" data-source="stand-in" data-subject="steak">
+          <span class="dept__label">Açougue</span>
+          <span class="dept__desc">Carnes frescas para o almoço de todo dia.</span>
+        </button>
+        <button class="dept" type="button" aria-expanded="false">
+          <img src="assets/img/dept-padaria.webp" alt="Cestas de pães rústicos e baguetes" width="960" height="720" loading="lazy" data-source="stand-in" data-subject="bread">
+          <span class="dept__label">Padaria</span>
+          <span class="dept__desc">Em Nogueira, pão de fermentação natural, baguete com alecrim e pão rústico, feitos na loja.</span>
+        </button>
+        <button class="dept" type="button" aria-expanded="false">
+          <img src="assets/img/dept-adega.webp" alt="Corredor de adega com garrafas deitadas em nichos" width="960" height="720" loading="lazy" data-source="stand-in" data-subject="wine cellar">
+          <span class="dept__label">Adega e frios</span>
+          <span class="dept__desc">Em Nogueira, vinhos da Itália e da África do Sul, queijos holandeses e franceses e Cave Beer.</span>
+        </button>
+        <button class="dept" type="button" aria-expanded="false">
+          <img src="assets/img/hort-b.webp" alt="Potes de conserva com tampas xadrez" width="960" height="720" loading="lazy" data-source="stand-in" data-subject="preserves">
+          <span class="dept__label">Mercearia</span>
+          <span class="dept__desc">Alimentos e itens de conveniência para a compra da semana.</span>
+        </button>
       </div>
     </div>
   </section>
@@ -239,20 +341,15 @@
   <section class="section" id="servicos" aria-labelledby="svc-h">
     <div class="wrap">
       <div class="section-head"><h2 id="svc-h">Serviços das lojas</h2></div>
-      <div class="grid grid--top">
-        <div class="span-6">
-          <ul class="rows">
-            <li><span class="rows__name">Retirada e entrega<small>Retire na loja o que você pediu ou receba em casa.</small></span></li>
-            <li><span class="rows__name">Petro+ no caixa<small>Diga o CPF e as vantagens do clube entram na compra.</small></span></li>
-            <li><span class="rows__name">Degustações e sorteios<small>Feitos com marcas parceiras e pelo app.</small></span></li>
-            <li><span class="rows__name">Estacionamento em Nogueira<small>50 vagas, 10 caixas e 4 de autoatendimento.</small></span></li>
-            <li><span class="rows__name">Pets em Nogueira<small>A loja aceita animais, com carrinho especial para eles.</small></span></li>
-            <li><span class="rows__name"><a class="link" href="https://www.openstreetmap.org/search?query=Rua%20do%20Imperador%20Centro%20Petr%C3%B3polis">PetroPet</a><small>Produtos para pets na Rua do Imperador, Centro.</small></span></li>
-          </ul>
-          <div class="btn-row" style="margin-top:var(--s-6)"><a class="btn btn--primary" href="#app">Baixar o app Petro+<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
-        </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.4"><img src="assets/img/petropet-1200.webp" width="1220" height="614" alt="Fachada da PetroPet, com o letreiro azul e vermelho e a porta de vidro aberta" data-source="client" data-subject="shopfront"></figure>
+      <div class="svc-grid">
+        <a class="svc" href="https://www.petrofrutas.com.br/contato"><span class="svc__tag">Em todas as lojas</span><strong class="svc__t">Retirada e entrega</strong><span class="svc__d">Retire na loja o que você pediu ou receba em casa.</span></a>
+        <a class="svc" href="#app"><span class="svc__tag">No caixa</span><strong class="svc__t">Petro+ com CPF</strong><span class="svc__d">Diga o CPF e as vantagens do clube entram na compra.</span></a>
+        <a class="svc" href="#app"><span class="svc__tag">No app</span><strong class="svc__t">Degustações e sorteios</strong><span class="svc__d">Feitos com marcas parceiras e pelo app.</span></a>
+        <a class="svc" href="#lojas" data-store="0"><span class="svc__tag">Nogueira</span><strong class="svc__t">Estacionamento</strong><span class="svc__d">50 vagas, 10 caixas e 4 de autoatendimento.</span></a>
+        <a class="svc" href="#lojas" data-store="0"><span class="svc__tag">Nogueira</span><strong class="svc__t">Pets são bem-vindos</strong><span class="svc__d">A loja aceita animais, com carrinho especial para eles.</span></a>
+        <figure class="svc svc--photo pl-photo" data-moment="picture-develops" style="--pl-r: 1.4"><img src="assets/img/petropet-1200.webp" width="1220" height="614" alt="Fachada da PetroPet, com o letreiro azul e vermelho e a porta de vidro aberta" data-source="client" data-subject="shopfront"><a class="svc__photo-link" href="https://www.openstreetmap.org/search?query=Rua%20do%20Imperador%20Centro%20Petr%C3%B3polis"><span class="svc__tag">Rua do Imperador, Centro</span><strong class="svc__t">PetroPet</strong><span class="svc__d">Produtos para pets.</span></a></figure>
       </div>
+      <div class="btn-row" style="margin-top:var(--s-6)"><a class="btn btn--primary" href="#app">Baixar o app Petro+<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -313,6 +410,28 @@ document.querySelectorAll('.says-btn').forEach(function(b){b.addEventListener('c
 <script>
 (function(){var f=document.getElementById('contato'),bar=document.querySelector('nav.actionbar');if(!f||!bar||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){bar.style.visibility=e[0].isIntersecting?'hidden':'';bar.style.pointerEvents=e[0].isIntersecting?'none':'';},{threshold:0.01}).observe(f);
+})();
+</script>
+<script>
+(function(){
+  /* seletor de lojas */
+  var tabs=[].slice.call(document.querySelectorAll('.store-tab')),slides=[].slice.call(document.querySelectorAll('.store-slide'));
+  function pick(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;slides[k].classList.toggle('is-active',on);if(on)slides[k].hidden=false;else setTimeout(function(){if(!slides[k].classList.contains('is-active'))slides[k].hidden=true;},300);});if(focus)tabs[i].focus();}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i);});t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowDown'||k==='ArrowRight')n=(i+1)%tabs.length;else if(k==='ArrowUp'||k==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();pick(n,true);}});});
+  document.querySelectorAll('[data-store]').forEach(function(a){a.addEventListener('click',function(){pick(Number(a.dataset.store));});});
+  /* sanfona de departamentos */
+  var ds=[].slice.call(document.querySelectorAll('.dept'));
+  function open(d){ds.forEach(function(x){var on=x===d;x.classList.toggle('is-active',on);x.setAttribute('aria-expanded',on);});}
+  var canHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  ds.forEach(function(d){d.addEventListener('click',function(){open(d);});d.addEventListener('focus',function(){open(d);});if(canHover)d.addEventListener('mouseenter',function(){open(d);});});
+  /* contador da nota */
+  var num=document.querySelector('.app-rate strong');
+  if(num&&'IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();var t0=null,to=4.68;(function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1),v=to*(1-Math.pow(1-p,3));num.textContent=v.toFixed(2).replace('.',',');if(p<1)requestAnimationFrame(f);})(performance.now());},{threshold:.6});io.observe(num);
+  }
+  /* menu: seção atual */
+  var links=[].slice.call(document.querySelectorAll('.nav__link')),secs=links.map(function(l){return document.querySelector(l.getAttribute('href'));});
+  if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=secs.indexOf(e.target);links.forEach(function(l,k){if(k===i)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current');});});},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(function(x){if(x)so.observe(x);});}
 })();
 </script>
 </body>
